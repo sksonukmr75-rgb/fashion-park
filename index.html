@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FASHION PARK | Harpur Pusa, Samastipur</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f8f9fa; color: #222; line-height: 1.6; }
+    header { background: #111827; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-circle { width: 46px; height: 46px; border-radius: 50%; background: #f59e0b; color: #111827; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.1rem; border: 2px solid #fff; }
+    .brand h1 { font-size: 1.25rem; letter-spacing: 0.5px; }
+    .brand span { display: block; font-size: 0.75rem; color: #fbbf24; }
+    .cart-btn { background: #f59e0b; color: #111; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .hero { background: linear-gradient(135deg, #1f2937, #374151); color: #fff; text-align: center; padding: 35px 20px; }
+    .hero h2 { font-size: 1.6rem; margin-bottom: 8px; }
+    .hero p { color: #d1d5db; font-size: 0.95rem; }
+    .badge-msme { display: inline-block; background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; color: #fbbf24; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin-top: 10px; }
+    .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
+    .filters { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .filter-btn { padding: 8px 18px; border: 1px solid #d1d5db; background: #fff; border-radius: 20px; cursor: pointer; font-weight: 600; }
+    .filter-btn.active { background: #111827; color: #fff; border-color: #111827; }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+    .card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
+    .card img { width: 100%; height: 220px; object-fit: cover; background: #e5e7eb; }
+    .card-body { padding: 15px; }
+    .cat-tag { font-size: 0.75rem; color: #6b7280; text-transform: uppercase; font-weight: bold; }
+    .card-title { font-size: 1.05rem; margin: 4px 0; color: #111827; }
+    .price { font-size: 1.15rem; font-weight: bold; color: #059669; margin-bottom: 12px; }
+    .add-btn { width: 100%; background: #111827; color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .add-btn:hover { background: #374151; }
+    .cart-section { background: #fff; padding: 20px; border-radius: 10px; margin-top: 35px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .cart-section h3 { margin-bottom: 12px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #e5e7eb; }
+    .remove-btn { background: #ef4444; color: #fff; border: none; padding: 3px 8px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; margin-left: 10px; }
+    .total-row { font-size: 1.2rem; font-weight: bold; margin: 15px 0; text-align: right; }
+    .action-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .whatsapp-btn { flex: 1; background: #16a34a; color: #fff; border: none; padding: 12px; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; text-align: center; }
+    .policies { background: #fff; padding: 20px; border-radius: 10px; margin-top: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .policies h3 { margin-bottom: 12px; color: #111827; }
+    details { margin-bottom: 10px; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 14px; }
+    summary { font-weight: 600; cursor: pointer; color: #1f2937; }
+    details p { margin-top: 8px; font-size: 0.9rem; color: #4b5563; }
+    footer { background: #111827; color: #d1d5db; text-align: center; padding: 28px 15px; margin-top: 40px; font-size: 0.9rem; }
+    footer strong { color: #fff; }
+    .footer-grid { max-width: 800px; margin: 0 auto; line-height: 1.8; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo-circle">FP</div>
+      <div>
+        <h1>FASHION PARK</h1>
+        <span>Harpur Pusa, Samastipur</span>
+      </div>
+    </div>
+    <button class="cart-btn" onclick="document.getElementById('cart-box').scrollIntoView({behavior:'smooth'})">
+      कार्ट (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <section class="hero">
+    <h2>नया कलेक्शन — FASHION PARK</h2>
+    <p>Wholesale & Retail Clothing Store • पुरुष, महिला एवं बच्चों के आधुनिक परिधान</p>
+    <div class="badge-msme">MSME Registered: UDYAM-BR-30-0028452</div>
+  </section>
+
+  <div class="container">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterItems('all', this)">सभी</button>
+      <button class="filter-btn" onclick="filterItems('men', this)">पुरुष (Men)</button>
+      <button class="filter-btn" onclick="filterItems('women', this)">महिला (Women)</button>
+      <button class="filter-btn" onclick="filterItems('kids', this)">बच्चे (Kids)</button>
+    </div>
+
+    <div class="products" id="product-list">
+      <div class="card" data-category="men">
+        <img src="https://unsplash.com" alt="Men Casual Shirt">
+        <div class="card-body">
+          <div class="cat-tag">पुरुष</div>
+          <h4 class="card-title">प्रीमियम कॉटन कैज़ुअल शर्ट</h4>
+          <div class="price">₹ 799</div>
+          <button class="add-btn" onclick="addToCart('प्रीमियम कॉटन कैज़ुअल शर्ट', 799)">कार्ट में जोड़ें</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="men">
+        <img src="https://unsplash.com" alt="Men Denim Jeans">
+        <div class="card-body">
+          <div class="cat-tag">पुरुष</div>
+          <h4 class="card-title">स्ट्रेचेबल डेनिम जींस</h4>
+          <div class="price">₹ 1199</div>
+          <button class="add-btn" onclick="addToCart('स्ट्रेचेबल डेनिम जींस', 1199)">कार्ट में जोड़ें</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="women">
+        <img src="https://unsplash.com" alt="Women Kurti Set">
+        <div class="card-body">
+          <div class="cat-tag">महिला</div>
+          <h4 class="card-title">डिज़ाइनर एथनिक कुर्ती सेट</h4>
+          <div class="price">₹ 999</div>
+          <button class="add-btn" onclick="addToCart('डिज़ाइनर एथनिक कुर्ती सेट', 999)">कार्ट में जोड़ें</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="women">
+        <img src="https://unsplash.com" alt="Women Saree">
+        <div class="card-body">
+          <div class="cat-tag">महिला</div>
+          <h4 class="card-title">फ़ेस्टिव सिल्क साड़ी</h4>
+          <div class="price">₹ 1499</div>
+          <button class="add-btn" onclick="addToCart('फ़ेस्टिव सिल्क साड़ी', 1499)">कार्ट में जोड़ें</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="kids">
+        <img src="https://unsplash.com" alt="Kids Wear">
+        <div class="card-body">
+          <div class="cat-tag">बच्चे</div>
+          <h4 class="card-title">किड्स पार्टी वियर सेट</h4>
+          <div class="price">₹ 649</div>
+          <button class="add-btn" onclick="addToCart('किड्स पार्टी वियर सेट', 649)">कार्ट में जोड़ें</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-section" id="cart-box">
+      <h3>आपका शॉपिंग कार्ट</h3>
+      <div id="cart-items">कार्ट अभी खाली है।</div>
+      <div class="total-row">कुल राशि: ₹ <span id="cart-total">0</span></div>
+      <div class="action-btns">
+        <button class="whatsapp-btn" onclick="orderOnWhatsApp()">WhatsApp पर ऑर्डर बुक करें</button>
+      </div>
+    </div>
+
+    <div class="policies">
+      <h3>व्यापार विवरण एवं स्टोर नीतियाँ (Business & Store Policies)</h3>
+      <details open>
+        <summary>1. हमारे बारे में (About Us & Registration)</summary>
+        <p><strong>FASHION PARK</strong> (Udyam Reg. No: <strong>UDYAM-BR-30-0028452</strong>) वर्ष 2020 से 15 Harpur Pusa, Samastipur, Bihar में स्थापित एक पंजीकृत गारमेंट एवं टेक्सटाइल प्रतिष्ठान है। हम थोक (Wholesale) और खुदरा (Retail) दोनों स्तरों पर पुरुषों, महिलाओं और बच्चों के उच्च गुणवत्ता वाले कपड़ों का व्यापार करते हैं।</p>
+      </details>
+      <details>
+        <summary>2. रिटर्न, रिफंड और एक्सचेंज पॉलिसी (Return, Refund & Exchange Policy)</summary>
+        <p>खरीदारी के 7 दिनों के भीतर बिना धुले और ओरिजिनल टैग लगे हुए कपड़ों का साइज़ या डिज़ाइन बदला (Exchange) जा सकता है। कटे-फटे या डिफेक्टिव उत्पाद मिलने पर 48 घंटे के भीतर सूचित करने पर पूर्ण रिप्लेसमेंट या रिफंड (5–7 कार्यदिवसों में मूल भुगतान माध्यम से) प्रदान किया जाता है।</p>
+      </details>
+      <details>
+        <summary>3. शिपिंग और डिलीवरी पॉलिसी (Shipping & Delivery)</summary>
+        <p>Pusa, Samastipur और आसपास के क्षेत्रों में ऑर्डर कन्फ़र्म होने के 24 से 48 घंटों के भीतर डिलीवरी की जाती है। ग्राहक हमारे स्टोर (15 Harpur Pusa) से सीधा पिकअप भी कर सकते हैं।</p>
+      </details>
+      <details>
+        <summary>4. प्राइवेसी पॉलिसी एवं संपर्क (Privacy Policy & Contact Us)</summary>
+        <p>ग्राहक का नाम, पता और मोबाइल नंबर पूरी तरह सुरक्षित रखा जाता है और केवल ऑर्डर डिलीवरी के लिए उपयोग होता है। किसी भी प्रश्न या सहायता के लिए हमें <strong>+91 9534980265</strong> पर कॉल करें या <strong>skaumkmr75@gmail.com</strong> पर ईमेल करें।</p>
+      </details>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <p><strong>FASHION PARK</strong> (MSME Udyam Reg: UDYAM-BR-30-0028452)</p>
+      <p>पता: 15 Harpur Pusa, Block & City: Pusa, District: Samastipur, Bihar - 848125</p>
+      <p>मोबाइल / WhatsApp: +91 9534980265 | ईमेल: skaumkmr75@gmail.com</p>
+      <p style="margin-top: 10px; font-size: 0.8rem; color: #9ca3af;">© 2026 FASHION PARK. सर्वाधिकार सुरक्षित।</p>
+    </div>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function filterItems(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      const container = document.getElementById('cart-items');
+      const countEl = document.getElementById('cart-count');
+      const totalEl = document.getElementById('cart-total');
+      countEl.innerText = cart.length;
+
+      if (cart.length === 0) {
+        container.innerHTML = 'कार्ट अभी खाली है।';
+        totalEl.innerText = '0';
+        return;
+      }
+
+      let html = '';
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        html += `<div class="cart-item">
+          <span>${item.name} — ₹${item.price}</span>
+          <button class="remove-btn" onclick="removeFromCart(${index})">हटाएं</button>
+        </div>`;
+      });
+      container.innerHTML = html;
+      totalEl.innerText = total;
+    }
+
+    function orderOnWhatsApp() {
+      if (cart.length === 0) {
+        alert('कृपया पहले कार्ट में कोई कपड़ा जोड़ें।');
+        return;
+      }
+      let msg = 'नमस्ते FASHION PARK, मैं यह ऑर्डर करना चाहता/चाहती हूँ:%0A';
+      let total = 0;
+      cart.forEach((item, i) => {
+        msg += `${i + 1}. ${item.name} - ₹${item.price}%0A`;
+        total += item.price;
+      });
+      msg += `%0Aकुल राशि: ₹${total}`;
+      window.open(`https://wa.me{msg}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
